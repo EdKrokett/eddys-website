@@ -1,9 +1,10 @@
 import type { BlogArchivEntry } from '#shared/types/wordpress'
+import { istWerbung } from '#shared/utils/blog-archiv'
 import { decodeHtmlEntities } from '#shared/utils/html-entities'
 import { decodeSlug } from './sitemap-posts'
 
 /** Genau die Felder, die `parseArchivPosts` liest. */
-const ARCHIV_FIELDS = 'slug,title,date,categories'
+const ARCHIV_FIELDS = 'slug,title,date,categories,tags'
 
 /** WordPress-Ortszeit ohne Zone, wie `date` sie liefert. */
 const WP_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/
@@ -35,18 +36,23 @@ export function parseArchivPosts(raw: unknown): BlogArchivEntry[] {
     if (!WP_DATE.test(date) || Number.isNaN(Date.parse(`${date}Z`))) continue
 
     seen.add(slug)
+    const categoryIds = parseIds(post.categories)
     entries.push({
       slug,
       title: parseTitle(post.title) || 'Ohne Titel',
       date,
-      categoryIds: Array.isArray(post.categories)
-        ? post.categories.filter((id): id is number => Number.isInteger(id))
-        : [],
+      categoryIds,
+      werbung: istWerbung(categoryIds, parseIds(post.tags)),
     })
   }
 
   // ISO-Zeichenketten gleicher Form sortieren lexikalisch richtig.
   return entries.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+}
+
+/** EXTERN: nur ganzzahlige IDs; fehlt das Feld oder ist es keine Liste → []. */
+function parseIds(raw: unknown): number[] {
+  return Array.isArray(raw) ? raw.filter((id): id is number => Number.isInteger(id)) : []
 }
 
 /** `title.rendered` ist HTML: Tags weg, Entities dekodieren, denn die Seite rendert per v-text. */

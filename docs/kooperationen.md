@@ -41,9 +41,11 @@ Fehlerzustand und hätte den BMW-Beitrag sofort mit hineingeholt, sobald einer d
 Kategorie fällt. Die Auswahl ist kuratiert und ändert sich selten, also liegt sie in
 `app/utils/kooperationen.ts`. Die Links führen auf `/blog/<slug>`, also auf diese Website.
 
-Der „mehr“-Link der alten Seite zeigte auf das Schlagwort `werbung` (17 Beiträge, ID 73). Das
-Schlagwort-Archiv gibt es auf `/blog` nicht, deshalb führt er weiter auf
-`blog.eduard-andrae.de/tag/werbung/` (neuer Tab).
+Der „mehr“-Link der alten Seite zeigte auf das Schlagwort `werbung` (17 Beiträge, ID 73).
+Seit 29.11.2026 führt er auf `/blog/archiv/werbung`, die Werbung-Ansicht des eigenen Archivs
+(`docs/blog-archiv.md`). Vorher zeigte er auf `blog.eduard-andrae.de/tag/werbung/`; das leitet
+seit der Headless-Umstellung pauschal auf `/blog` um, wo es keinen Schlagwort-Filter gibt
+(`docs/error-catalog.md`).
 
 **Media-Kit liegt bei trusted blogs, nicht als PDF in WordPress.** Seit November 2026 pflegt
 Eddy sein Media-Kit direkt bei trusted blogs: `trusted-blogs.com/mediakit/76` (dieselbe

@@ -109,7 +109,14 @@ export function statistikPaths(): string[] {
   return ['/statistik', '/statistik/_payload.json']
 }
 
-/** Die Pfade der Beitragsübersicht und des Archivs (beide listen Beiträge). */
+/** Die Pfade der Beitragsübersicht und des Archivs mit seiner Werbung-Ansicht (alle listen Beiträge). */
 export function blogIndexPaths(): string[] {
-  return ['/blog', '/blog/_payload.json', '/blog/archiv', '/blog/archiv/_payload.json']
+  return [
+    '/blog',
+    '/blog/_payload.json',
+    '/blog/archiv',
+    '/blog/archiv/_payload.json',
+    '/blog/archiv/werbung',
+    '/blog/archiv/werbung/_payload.json',
+  ]
 }

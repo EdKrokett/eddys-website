@@ -13,6 +13,7 @@ function roh(overrides: Record<string, unknown> = {}): Record<string, unknown> {
     title: { rendered: 'New York Marathon &#8211; ein MUSS' },
     date: '2011-11-10T08:30:00',
     categories: [1],
+    tags: [53],
     ...overrides,
   }
 }
@@ -24,6 +25,7 @@ describe('parseArchivPosts', () => {
       title: 'New York Marathon – ein MUSS',
       date: '2011-11-10T08:30:00',
       categoryIds: [1],
+      werbung: false,
     }])
   })
 
@@ -71,6 +73,25 @@ describe('parseArchivPosts', () => {
   it('übernimmt nur ganzzahlige Kategorie-IDs', () => {
     expect(parseArchivPosts([roh({ categories: [1, '224', null, 94.5, 94] })])[0]!.categoryIds).toEqual([1, 94])
     expect(parseArchivPosts([roh({ categories: undefined })])[0]!.categoryIds).toEqual([])
+  })
+
+  it('erkennt Werbung am Schlagwort 73 und an der Kategorie 223', () => {
+    const result = parseArchivPosts([
+      roh({ slug: 'nur-schlagwort', date: '2016-05-05T11:00:20', categories: [1], tags: [121, 73] }),
+      roh({ slug: 'nur-kategorie', date: '2015-10-13T16:41:43', categories: [1, 223], tags: [] }),
+      roh({ slug: 'ohne', date: '2014-01-01T10:00:00', categories: [1], tags: [53] }),
+    ])
+    expect(result.map(e => [e.slug, e.werbung])).toEqual([
+      ['nur-schlagwort', true],
+      ['nur-kategorie', true],
+      ['ohne', false],
+    ])
+  })
+
+  it('wertet ein fehlendes oder kaputtes Schlagwort-Feld als keine Werbung', () => {
+    expect(parseArchivPosts([roh({ tags: undefined })])[0]!.werbung).toBe(false)
+    expect(parseArchivPosts([roh({ tags: 'werbung' })])[0]!.werbung).toBe(false)
+    expect(parseArchivPosts([roh({ tags: ['73', 73.5] })])[0]!.werbung).toBe(false)
   })
 
   it('liefert für alles außer einer Liste ein leeres Archiv', () => {

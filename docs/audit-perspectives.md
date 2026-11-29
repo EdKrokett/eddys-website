@@ -564,3 +564,30 @@ Aus dem Kommentar, der nach dem Neuladen wieder verschwand (28.11.2026,
   Arbeitsspeicher der Instanz ist nach dem Deploy leer und zeigt den Fehler erst beim
   zweiten Durchlauf.
 
+## Hält das Ziel einer Weiterleitung, was der Linktext verspricht?
+
+Aus dem Werbung-Link auf `/kooperationen`, der auf `/blog` statt auf die Werbung-Beiträge
+führte (29.11.2026, `docs/error-catalog.md`). Ergänzt „Führt jeder Link auf die eigene
+WordPress-Domain noch irgendwohin?“: Dort zählt nur, ob er ankommt.
+
+- Für jeden Link, der über eine Weiterleitung läuft (`curl -sI <adresse> | grep -i location`):
+  Linktext neben das Ziel legen. Verspricht der Text eine Auswahl („alle Beiträge zu …“,
+  „mit Schlagwort …“), muss das Ziel genau diese Auswahl zeigen. Eine allgemeinere Seite ist
+  ein Fehler, kein Umweg.
+- Steht ein Link in der Doku unter „bewusst belassen“? Dann ist er bekannt und ungelöst.
+  Wiedervorlage bei jeder Arbeit an der Zielseite, hier am Archiv.
+- Pauschal-Weiterleitungen (`eddy-headless-redirect`, Catch-all-Route) erzeugen nie einen
+  Fehler. Eine Weiterleitung auf eine Übersichtsseite ist für jede Adresse mit Filter
+  (`/tag/…`, `/category/…`, `/author/…`, `/?s=…`) verdächtig.
+
+## Steht ein Inline-Element dort, wo das Layout eine eigene Zeile erwartet?
+
+Aus dem Archivkopf, in dem Zurück-Link und Kennzeile zusammenklebten (29.11.2026,
+`docs/error-catalog.md`).
+
+- Bekommt ein Element `margin-top`, um Abstand zum vorigen zu halten? Dann prüfen, ob beide
+  `inline`/`inline-flex`/`inline-block` sind (auch über Utilities wie `kicker`). Wenn ja,
+  stehen sie in einer Zeile, und der Abstand greift nicht.
+- Utilities mit `inline-flex` in `app/assets/css/main.css` dort, wo sie nicht das erste Kind
+  sind: `grep -rn -B3 'class="kicker' app`.
+- Neue Seitenköpfe mit Zurück-Link per Screenshot prüfen, nicht nur per HTML.

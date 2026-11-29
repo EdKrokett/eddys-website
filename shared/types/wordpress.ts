@@ -81,6 +81,8 @@ export interface BlogArchivEntry {
   /** WordPress-Ortszeit ohne Zone, `2011-02-27T10:13:19`. */
   date: string
   categoryIds: number[]
+  /** Trägt das Schlagwort oder die Kategorie „Werbung“ (`istWerbung`), für `/blog/archiv/werbung`. */
+  werbung: boolean
 }
 
 /** Antwort von `/api/blog/<slug>/nachbarn`. */

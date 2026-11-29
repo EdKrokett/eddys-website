@@ -148,15 +148,10 @@ useSeoMeta({
           </li>
         </ul>
 
-        <a
-          :href="KOOPERATION_WERBUNG_ARCHIV"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="archive"
-        >
+        <NuxtLink :to="KOOPERATION_WERBUNG_ARCHIV" class="archive">
           Alle als Werbung gekennzeichneten Beiträge im Blogarchiv
-          <Icon name="lucide:arrow-up-right" class="size-4" />
-        </a>
+          <Icon name="lucide:arrow-right" class="size-4" />
+        </NuxtLink>
       </UContainer>
     </section>
 

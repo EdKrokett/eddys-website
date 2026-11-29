@@ -1555,3 +1555,85 @@ Warum es so lange unbemerkt blieb:
 **→ AUDIT-PERSPEKTIVE:** „Enthält die neu gebaute Fassung auch den neuen Inhalt?" in
 `docs/audit-perspectives.md`.
 
+---
+
+## Link über eine Weiterleitung, die ankommt, aber nicht dort, wo der Text verspricht
+
+| Feld | Inhalt |
+|------|--------|
+| Klasse | Unvollständig |
+| Gefunden | 2026-11-29, von Eddy gemeldet |
+| Schwere | Mittel |
+
+Auf `/kooperationen` führte „Alle als Werbung gekennzeichneten Beiträge im Blogarchiv“ auf die
+neuesten Beiträge statt auf die gekennzeichneten.
+
+**FALSCH** (`app/utils/kooperationen.ts`):
+```ts
+/** Schlagwort-Archiv aller gekennzeichneten Beiträge. Auf `/blog` gibt es keinen Schlagwort-Filter. */
+export const KOOPERATION_WERBUNG_ARCHIV = 'https://blog.eduard-andrae.de/tag/werbung/'
+```
+
+**RICHTIG:**
+```ts
+export const KOOPERATION_WERBUNG_ARCHIV = '/blog/archiv/werbung'
+```
+dazu die Ansicht `/blog/archiv/werbung` (`docs/blog-archiv.md`), gespeist aus `tags` und
+`categories` jedes Beitrags (`istWerbung()`).
+
+**WARUM:** Seit der Headless-Umstellung (13.11.2026) leitet `eddy-headless-redirect` jede
+Adresse ohne eigene Entsprechung auf `eduard-andrae.de/blog` um, `/tag/werbung/` also auch.
+Der Link kam an, ohne Fehler, auf einer echten Seite, nur nicht auf der versprochenen Liste.
+
+Die Stelle war bekannt: Der Eintrag zum Kommentar-Link (22.11.2026, oben) nennt sie unter
+„Bewusst belassen“ und nennt das Ergebnis „kein toter Weg, aber ein Umweg“. Geprüft wurde
+nach der Audit-Frage „Landet er auf der Seite, auf der er steht?“. Das war nicht der Fall,
+also galt er als lebendig. Die Frage, ob das Ziel noch hält, was der Linktext sagt, stellte
+niemand. Ein Link auf `/blog` mit dem Text „alle als Werbung gekennzeichneten Beiträge“ ist
+für den Leser so kaputt wie ein 404, nur leiser.
+
+Analogie-Suche: Der einzige weitere Link aufs WordPress-Frontend ist „Eddys Laufblog“ im
+Lebenslauf (`app/utils/cv.ts`). Er landet auf `/blog`, und das ist dort genau das
+Versprechen. Bleibt.
+
+**→ AUDIT-PERSPEKTIVE:** „Hält das Ziel einer Weiterleitung, was der Linktext verspricht?" in
+`docs/audit-perspectives.md`.
+
+---
+
+## Utility mit `inline-flex` nach einem Inline-Element: Abstand nach oben greift nicht
+
+| Feld | Inhalt |
+|------|--------|
+| Klasse | Handwerklich |
+| Gefunden | 2026-11-29, beim Screenshot der Werbung-Ansicht |
+| Schwere | Mittel (Optik) |
+
+Im Kopf von `/blog/archiv` standen „← Zum Blog“ und die Kennzeile „—— Archiv“ in derselben
+Zeile; der Strich der Kennzeile wirkte wie eine Unterstreichung des Zurück-Links. Seit dem
+ersten Tag der Seite (28.11.2026).
+
+**FALSCH** (`app/pages/blog/archiv/[[auswahl]].vue`):
+```css
+.head__back { display: inline-flex; }
+/* Utility `kicker`: display: inline-flex */
+.head__kicker { margin-top: 2.25rem; }
+```
+
+**RICHTIG:**
+```css
+.head__kicker {
+  display: flex;
+  margin-top: 2.25rem;
+}
+```
+
+**WARUM:** Die Utility `kicker` (`app/assets/css/main.css`) ist `inline-flex`, damit Strich
+und Text nebeneinander sitzen. Überall sonst steht sie als erstes Element im Container,
+darum fiel das nie auf. Folgt sie einem anderen Inline-Element, teilen sich beide eine
+Zeile, und `margin-top` verschiebt nur die Kennzeile innerhalb dieser Zeile.
+Andere Stelle mit demselben Muster: keine (geprüft per `grep -B3 'class="kicker'`; auf der
+Beitragsseite folgt dem Zurück-Link ein Block-Absatz).
+
+**→ AUDIT-PERSPEKTIVE:** „Steht ein Inline-Element dort, wo das Layout eine eigene Zeile
+erwartet?" in `docs/audit-perspectives.md`.

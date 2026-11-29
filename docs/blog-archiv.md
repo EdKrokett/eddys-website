@@ -42,6 +42,27 @@ Der Pfad `archiv` ist damit als Beitrags-Slug belegt. Heute gibt es keinen solch
 (geprüft 28.11.2026); ein künftiger hieße in WordPress anders oder wäre nur unter dieser
 Seite verdeckt.
 
+#### Ansicht `/blog/archiv/werbung`
+
+Seit 29.11.2026. Dieselbe Seite (`app/pages/blog/archiv/[[auswahl]].vue`), nur die Beiträge
+unter „Werbung“: Ziel des Links „Alle als Werbung gekennzeichneten Beiträge“ auf
+`/kooperationen`. Er ersetzt das WordPress-Schlagwortarchiv `/tag/werbung/`, das seit der
+Headless-Umstellung auf `/blog` umleitet.
+
+- **Was zählt:** Schlagwort `werbung` (ID 73, 17 Beiträge) ODER Kategorie `werbung` (ID 223,
+  4 Beiträge, alle auch mit dem Schlagwort; Stand 29.11.2026). `istWerbung()` in
+  `shared/utils/blog-archiv.ts`. Dafür holt das Archiv zusätzlich das Feld `tags` und legt
+  pro Eintrag nur das Ergebnis ab (`werbung: boolean`), nicht die Schlagwort-Liste.
+- **Eigener Pfad statt `?werbung`:** Die ISR-Regel `/blog/**` verwirft Query-Parameter
+  (`allowQuery: []`). Ein Filter erst nach der Hydration ließe alle 247 Beiträge aufblitzen.
+  Jede andere Auswahl als `werbung` → 404 (`definePageMeta.validate`).
+- **Payload:** gefiltert per `transform` in `useBlogArchiv`, eigener Key
+  `blog-archiv-werbung`. Die Ansicht trägt nur ihre 17 Einträge.
+- **Leere Liste → 503**, wie beim ganzen Archiv: Fehlt `tags` in der WordPress-Antwort, wäre
+  die Ansicht leer, und das soll nicht eine Stunde im Cache stehen.
+- Indexierbar, aber nicht in der Sitemap (dynamische Route); verlinkt von `/kooperationen`.
+- Der Inhalts-Webhook baut sie mit `/blog` und `/blog/archiv` neu (`blogIndexPaths`).
+
 ### 2. Weiterlesen-Block auf jeder Beitragsseite
 
 Am Ende jedes Beitrags:
@@ -55,11 +76,12 @@ Am Ende jedes Beitrags:
 ## Datenfluss
 
 Beide Bausteine lesen dieselbe Liste: `fetchBlogArchiv()` in `server/utils/blog-archiv.ts`
-holt alle Beiträge mit `_fields=slug,title,date,categories` seitenweise (100 pro Anfrage,
+holt alle Beiträge mit `_fields=slug,title,date,categories,tags` seitenweise (100 pro Anfrage,
 Schleife gemeinsam mit der Sitemap in `server/utils/wp-all-posts.ts`) und cacht sie per
 `withWpCache` (Typ `archiv`, 30 min wie die Blogliste).
 
-- `GET /api/blog/archiv` → alle Einträge, neueste zuerst.
+- `GET /api/blog/archiv` → alle Einträge, neueste zuerst. Die Werbung-Ansicht filtert
+  dieselbe Antwort im Composable.
 - `GET /api/blog/<slug>/nachbarn` → `{ newer, older, related, total }`. Ein unbekannter
   Slug (etwa ein Beitrag, der neuer ist als der Cache) liefert leere Nachbarn, keinen
   Fehler: Der Block ist Beiwerk und darf die Beitragsseite nie scheitern lassen.

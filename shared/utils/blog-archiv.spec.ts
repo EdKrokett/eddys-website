@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { BlogArchivEntry } from '#shared/types/wordpress'
-import { archivSkala, findNachbarn, groupArchivByYear, hauptKategorie } from './blog-archiv'
+import { archivSkala, findNachbarn, groupArchivByYear, hauptKategorie, istWerbung } from './blog-archiv'
 
 const LAUFEN = 1
 const REISEN = 224
@@ -8,7 +8,7 @@ const BLOGGEN = 94
 const WERBUNG = 223
 
 function eintrag(slug: string, date: string, categoryIds: number[] = [LAUFEN]): BlogArchivEntry {
-  return { slug, title: `Titel ${slug}`, date, categoryIds }
+  return { slug, title: `Titel ${slug}`, date, categoryIds, werbung: categoryIds.includes(WERBUNG) }
 }
 
 /** Neueste zuerst, wie parseArchivPosts sie liefert. */
@@ -107,5 +107,20 @@ describe('findNachbarn', () => {
       total: 8,
     })
     expect(findNachbarn([], '')).toEqual({ newer: null, older: null, related: [], category: null, total: 0 })
+  })
+})
+
+describe('istWerbung', () => {
+  it('erkennt das Schlagwort 73 auch ohne die Kategorie', () => {
+    expect(istWerbung([LAUFEN], [121, 73])).toBe(true)
+  })
+
+  it('erkennt die Kategorie 223 auch ohne das Schlagwort', () => {
+    expect(istWerbung([LAUFEN, WERBUNG], [])).toBe(true)
+  })
+
+  it('verwechselt die IDs nicht: 223 als Schlagwort und 73 als Kategorie zählen nicht', () => {
+    expect(istWerbung([73], [223])).toBe(false)
+    expect(istWerbung([], [])).toBe(false)
   })
 })

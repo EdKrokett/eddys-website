@@ -2,11 +2,32 @@
 /**
  * Alle Beiträge auf einer Seite, nach Jahr — damit jeder Beitrag einen echten internen
  * Link hat. Anlass und Konzept: docs/blog-archiv.md.
+ *
+ * Zwei Ansichten, eine Gestaltung:
+ * - `/blog/archiv`          alle Beiträge
+ * - `/blog/archiv/werbung`  nur die unter „Werbung“ eingeordneten, Ziel des Links auf
+ *                           `/kooperationen` (ersetzt das WordPress-Schlagwortarchiv
+ *                           `/tag/werbung/`, das seit der Headless-Umstellung auf `/blog`
+ *                           umleitet)
+ *
+ * Eigener Pfad statt `?werbung`: Die ISR-Regel `/blog/**` verwirft Query-Parameter
+ * (`allowQuery: []`), ein serverseitiger Filter darüber ginge also nicht, und ein Filter
+ * erst nach der Hydration ließe beim Aufruf alle Beiträge kurz aufblitzen.
  */
-const { years, skala, total, status } = await useBlogArchiv()
+definePageMeta({
+  // Jede andere Auswahl ist ein Tippfehler in der URL: 404 statt eines stillen Komplettarchivs.
+  validate: route => !route.params.auswahl || route.params.auswahl === 'werbung',
+})
+
+const route = useRoute()
+const nurWerbung = route.params.auswahl === 'werbung'
+
+const { years, skala, total, status } = await useBlogArchiv({ nurWerbung })
 
 // Beim Rendern ohne Liste: 503 statt einer leeren Seite, die Vercel per ISR eine Stunde
-// lang cachen würde (gleiche Überlegung wie bei der Beitragsseite).
+// lang cachen würde (gleiche Überlegung wie bei der Beitragsseite). Gilt auch für die
+// Werbung-Ansicht: WordPress kennt 17 solche Beiträge; ist die Liste leer, fehlt das Feld
+// `tags` in der Antwort, und das soll nicht als „keine Werbung“ im Cache landen.
 if (status.value === 'error' || total.value === 0) {
   throw createError({
     statusCode: 503,
@@ -17,9 +38,12 @@ if (status.value === 'error' || total.value === 0) {
 const firstYear = computed(() => years.value.at(-1)?.year)
 
 useSeoMeta({
-  title: () => `Archiv: alle Beiträge seit ${firstYear.value} — Eduard Andrae`,
-  description: () =>
-    `Alle ${total.value} Beiträge aus dem Blog von Eduard Andrae nach Jahr: Laufberichte, Marathons, Reisen und Gedanken übers Bloggen seit ${firstYear.value}.`,
+  title: () => nurWerbung
+    ? `Archiv: Beiträge mit Werbung seit ${firstYear.value} — Eduard Andrae`
+    : `Archiv: alle Beiträge seit ${firstYear.value} — Eduard Andrae`,
+  description: () => nurWerbung
+    ? `Alle ${total.value} Beiträge aus dem Blog von Eduard Andrae, die unter „Werbung“ stehen, nach Jahr geordnet.`
+    : `Alle ${total.value} Beiträge aus dem Blog von Eduard Andrae nach Jahr: Laufberichte, Marathons, Reisen und Gedanken übers Bloggen seit ${firstYear.value}.`,
 })
 
 function beitragLabel(count: number): string {
@@ -36,23 +60,41 @@ function kategorieLabel(ids: number[]): string | undefined {
     <!-- ═══════════════ KOPF ═══════════════ -->
     <section class="head">
       <UContainer>
-        <NuxtLink to="/blog" class="head__back">
+        <NuxtLink :to="nurWerbung ? '/blog/archiv' : '/blog'" class="head__back">
           <Icon name="lucide:arrow-left" class="size-3.5" />
-          Zum Blog
+          {{ nurWerbung ? 'Zum ganzen Archiv' : 'Zum Blog' }}
         </NuxtLink>
 
-        <p class="kicker head__kicker">
-          <span class="head__mark" aria-hidden="true" />Archiv
-        </p>
+        <template v-if="nurWerbung">
+          <p class="kicker head__kicker">
+            <span class="head__mark" aria-hidden="true" />Archiv · Werbung
+          </p>
 
-        <h1 class="head__title">
-          Alle <span class="head__count">{{ total }}</span> Beiträge
-        </h1>
+          <h1 class="head__title">
+            Alle <span class="head__count">{{ total }}</span> Beiträge mit Werbung
+          </h1>
 
-        <p class="head__lead">
-          Seit {{ firstYear }} geschrieben, hier vollständig verzeichnet. Jeder Strich auf der
-          Skala ist ein Jahr, seine Höhe die Zahl der Beiträge.
-        </p>
+          <p class="head__lead">
+            Alles, was im Blog seit {{ firstYear }} unter „Werbung“ steht. Unter welchen
+            Bedingungen ich heute Kooperationen eingehe, steht auf der Seite
+            <NuxtLink to="/kooperationen" class="head__link">Kooperationen</NuxtLink>.
+          </p>
+        </template>
+
+        <template v-else>
+          <p class="kicker head__kicker">
+            <span class="head__mark" aria-hidden="true" />Archiv
+          </p>
+
+          <h1 class="head__title">
+            Alle <span class="head__count">{{ total }}</span> Beiträge
+          </h1>
+
+          <p class="head__lead">
+            Seit {{ firstYear }} geschrieben, hier vollständig verzeichnet. Jeder Strich auf der
+            Skala ist ein Jahr, seine Höhe die Zahl der Beiträge.
+          </p>
+        </template>
       </UContainer>
     </section>
 
@@ -151,7 +193,10 @@ function kategorieLabel(ids: number[]): string | undefined {
   color: var(--color-accent-400);
 }
 
+/* Block statt der `inline-flex` der Utility: Sonst teilt sich die Kennzeile die Zeile mit
+   dem ebenfalls inline-flexen Zurück-Link, und der Abstand nach oben greift nicht. */
 .head__kicker {
+  display: flex;
   margin-top: 2.25rem;
 }
 
@@ -182,6 +227,18 @@ function kategorieLabel(ids: number[]): string | undefined {
   font-size: var(--text-lg);
   line-height: 1.65;
   color: var(--color-steel-300);
+}
+
+.head__link {
+  color: var(--color-accent-300);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-700);
+  text-underline-offset: 0.2em;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+.head__link:hover {
+  color: var(--color-accent-200);
+  text-decoration-color: var(--color-accent-400);
 }
 
 /* ── Skala ──────────────────────────────────────────────────────────────── */

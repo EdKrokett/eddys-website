@@ -56,8 +56,15 @@ export const KOOPERATION_REFERENZEN: KooperationReferenz[] = [
   },
 ]
 
-/** Schlagwort-Archiv aller gekennzeichneten Beiträge. Auf `/blog` gibt es keinen Schlagwort-Filter. */
-export const KOOPERATION_WERBUNG_ARCHIV = 'https://blog.eduard-andrae.de/tag/werbung/'
+/**
+ * Alle Beiträge unter „Werbung“, als Ansicht des eigenen Archivs.
+ *
+ * Bis 29.11.2026 stand hier `blog.eduard-andrae.de/tag/werbung/`. Seit der
+ * Headless-Umstellung leitet WordPress das pauschal auf `/blog` um, wo es keinen
+ * Schlagwort-Filter gibt: Der Link führte auf die neuesten Beiträge statt auf die Liste,
+ * die sein Text verspricht (docs/error-catalog.md).
+ */
+export const KOOPERATION_WERBUNG_ARCHIV = '/blog/archiv/werbung'
 
 /** Katalog-Nr. 76 ist Eddys Blog auf trusted blogs. */
 export const TRUSTED_BLOGS_KATALOG_NR = 76

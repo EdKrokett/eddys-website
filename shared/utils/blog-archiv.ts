@@ -21,6 +21,21 @@ export interface ArchivSkalaStrich {
   ratio: number
 }
 
+/**
+ * „Werbung“ gibt es in WordPress doppelt: als Schlagwort (ID 73, 17 Beiträge) und als
+ * Kategorie (ID 223, 4 Beiträge, alle auch mit dem Schlagwort; geprüft 29.11.2026). Das
+ * Schlagwort ist die vollständige Liste, die alte Seite verlinkte `/tag/werbung/`. Die
+ * Kategorie zählt mit, damit ein künftiger Beitrag nicht fehlt, nur weil das Schlagwort
+ * vergessen wurde. Term-IDs ändern sich in WordPress nicht.
+ */
+export const WERBUNG_TAG_ID = 73
+export const WERBUNG_KATEGORIE_ID = 223
+
+/** PRE: geprüfte Ganzzahl-Listen. POST: true, sobald eine der beiden Werbung-IDs vorkommt. */
+export function istWerbung(categoryIds: readonly number[], tagIds: readonly number[]): boolean {
+  return tagIds.includes(WERBUNG_TAG_ID) || categoryIds.includes(WERBUNG_KATEGORIE_ID)
+}
+
 /** Jahr eines Eintrags; `date` ist durch `parseArchivPosts` garantiert ISO-förmig. */
 function yearOf(entry: BlogArchivEntry): number {
   return Number(entry.date.slice(0, 4))
