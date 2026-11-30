@@ -26,34 +26,24 @@ export const CV_FACTS: CvFact[] = [
 
 export const CV_STATIONS: CvStation[] = [
   {
-    period: 'seit 2016',
-    startYear: 2016,
+    period: 'seit 2015',
+    startYear: 2015,
     role: 'Gründer & Geschäftsführer',
     company: 'trusted blogs GmbH',
     location: 'Bremen',
     description:
-      'Die führende Plattform für Kooperationen mit Blogs. Wir verbinden Marken mit Blogs, die thematisch wirklich passen — und machen ihre Inhalte bei Google und in KI-Overviews sichtbar.',
+      'Wir verbinden Blogs und Marken für Kooperationen. 2015 als Idee gestartet und mit team neusta als Investor zur Plattform entwickelt.',
     current: true,
   },
   {
-    period: 'seit 2018',
-    startYear: 2018,
-    role: 'Scrum Master & Agile Coach',
-    company: 'team neusta',
-    location: 'Bremen',
-    description:
-      'Scrum Master für Kundenprojekte. Mitwirkung in den Dienstleistungskreisen Personal, Akademie, Organisationsentwicklung und virtuelles Arbeiten.',
-    current: true,
-  },
-  {
-    period: '2015—2016',
+    period: 'seit 2015',
     startYear: 2015,
-    endYear: 2016,
-    role: 'Product Owner trusted-blogs.com',
-    company: 'team neusta',
+    role: 'Scrum Master & Agile Coach',
+    company: 'team neusta Unternehmensgruppe',
     location: 'Bremen',
     description:
-      'Carsten Meyer-Heder hat 2015 an meine Idee geglaubt und investiert. Innerhalb eines Jahres haben wir das Projekt von der Idee bis zum Launch entwickelt — 2016 als gemeinsames Startup ausgegründet.',
+      'Scrum Master für Kundenprojekte. Mitwirkung in den Dienstleistungskreisen Personal, Akademie (Onboarding und Weiterbildung), virtuelles Arbeiten, Organisationsentwicklung und agiles Arbeiten.',
+    current: true,
   },
   {
     period: '2010—2014',
@@ -63,27 +53,27 @@ export const CV_STATIONS: CvStation[] = [
     company: 'hmmh multimediahaus AG',
     location: 'Bremen',
     description:
-      'Internationales Projektmanagement, E-Commerce-Betreuung und Beratung für Mittelstand und Konzerne.',
+      'Internationales Projektmanagement.',
   },
   {
     period: '2008—2010',
     startYear: 2008,
     endYear: 2010,
-    role: 'Projektleiter',
-    company: 'Ströer Digital Media',
+    role: 'Project Manager',
+    company: 'Ströer SE & Co. KGaA',
     location: 'Hamburg',
     description:
-      'Projektleitung bei der Entwicklung von Online-Portalen, darunter getestet.de, rabattschlacht.de und orangedirect.de.',
+      'Projektleitung bei der Entwicklung von Online-Portalen, darunter getestet.de und rabattschlacht.de.',
   },
   {
     period: '2006—2008',
     startYear: 2006,
     endYear: 2008,
-    role: 'Projektleiter E-Commerce',
+    role: 'Project Manager E-Commerce',
     company: 'Haltermann & Schulte GmbH',
     location: 'Asendorf',
     description:
-      'Aufbau und Leitung des Online-Vertriebs im B2B- und B2C-Großhandel.',
+      'Entwicklung des Online-Vertriebs im B2B-Großhandel.',
   },
   {
     period: '1999—2006',

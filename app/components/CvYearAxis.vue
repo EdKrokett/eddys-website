@@ -8,7 +8,7 @@ import type { CvStation } from '#shared/types/cv'
  * Das ist der spielerische Teil, den Eddy gesucht hat (30.08.2026) — und der einzige,
  * der hier trägt: Er ersetzt keine Information, er macht die vorhandene erst greifbar.
  * Die Balkenlängen zeigen sofort, was im Fließtext untergeht — acht Jahre Uhrmacher,
- * sieben Jahre erstes Startup, ein Jahr Product Owner.
+ * sieben Jahre erstes Startup, seit 2015 zwei Rollen parallel.
  *
  * Reine Darstellung; gerechnet wird in app/utils/cv-axis.ts (dort auch getestet).
  */

@@ -96,9 +96,8 @@ export function formatDuration(station: CvStation, nowYear: number): string {
 /**
  * Verteilt die Stationen per Greedy-First-Fit auf Spuren.
  *
- * Nötig, weil sich die Stationen ÜBERLAPPEN: trusted blogs läuft seit 2016, team neusta
- * seit 2018, und 2015—2016 lief die Product-Owner-Station parallel zum Aufbau. Auf einer
- * einzigen Reihe würden sie sich still überzeichnen.
+ * Nötig, weil sich die Stationen ÜBERLAPPEN: trusted blogs und team neusta laufen beide
+ * seit 2015 parallel. Auf einer einzigen Reihe würden sie sich still überzeichnen.
  *
  * Verfahren: nach Startjahr aufsteigend sortieren, dann jede Station in die erste Spur
  * legen, deren letzter Balken spätestens am Startjahr endet.
@@ -107,7 +106,7 @@ export function formatDuration(station: CvStation, nowYear: number): string {
  * bleiben damit in derselben Spur. Mit `<` wäre jede Übergabe eine Überlappung, und die
  * sequenziellen Stationen würden über die ganze Achse zwischen zwei Spuren zickzacken —
  * an den echten Daten nachgerechnet. So bleibt der Werdegang eine durchgehende Linie, und
- * nur die eine echte Parallel-Station (team neusta seit 2018 neben trusted blogs seit 2016)
+ * nur die eine echte Parallel-Station (team neusta neben trusted blogs, beide seit 2015)
  * rückt eine Spur nach unten. Dass sich berührende Balken optisch nicht verkleben, löst die
  * Komponente mit einem Abstand am rechten Balkenrand — das ist Darstellung, nicht Layout.
  */

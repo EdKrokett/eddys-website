@@ -5,7 +5,7 @@ Stand 30.08.2026. Beschreibt, wie `app/pages/ueber-mich.vue` navigierbar gemacht
 ## Problem
 
 Die Seite ist die inhaltsreichste der Site und lief als ein einziger, undurchbrochener
-Scroll: Intro → Werdegang (8 Stationen mit voller Beschreibung, ~3 Bildschirme) →
+Scroll: Intro → Werdegang (damals 8 Stationen mit voller Beschreibung, ~3 Bildschirme) →
 Kompetenzen + Datenblatt → Projekte → Outro. Wer oben ankam, sah nicht, was noch kommt; wer
 in der Mitte war, wusste nicht, wo er ist. Eddys Formulierung: „eine lange Tapete".
 
@@ -73,7 +73,11 @@ Zwei Regeln in `pickActiveChapter`:
 
 ## Werdegang: aufklappbare Stationen
 
-Alle 8 Stationen bleiben als kompakte Zeilen sichtbar (Zeitraum · Dauer · Rolle · Firma ·
+Seit 30.11.2026 sind es 7 Stationen: Eddy hat den Werdegang an sein gestrafftes
+LinkedIn-Profil angeglichen. Die Product-Owner-Station 2015—2016 ist in trusted blogs
+aufgegangen, team neusta läuft seitdem ab 2015, Rollen und Firmennamen folgen LinkedIn.
+
+Alle Stationen bleiben als kompakte Zeilen sichtbar (Zeitraum · Dauer · Rolle · Firma ·
 Ort); die Beschreibungen klappen auf Klick auf. Die laufenden Stationen sind offen
 vorbelegt, dazu gibt es „Alle aufklappen".
 
@@ -93,9 +97,8 @@ Balken scrollt zur Station **und** klappt sie auf.
 
 ### Spuren statt einer Reihe
 
-Die Stationen **überlappen**: trusted blogs läuft seit 2016, team neusta seit 2018, und
-2015—2016 lief die Product-Owner-Station parallel zum Aufbau. In einer Reihe würden sie sich
-überzeichnen. `buildAxisModel` in `app/utils/cv-axis.ts` verteilt sie deshalb per
+Die Stationen **überlappen**: trusted blogs und team neusta laufen beide seit 2015. In einer
+Reihe würden sie sich überzeichnen. `buildAxisModel` in `app/utils/cv-axis.ts` verteilt sie deshalb per
 Greedy-First-Fit auf Spuren: jede Station kommt in die erste Spur, deren letzter Balken
 **spätestens am Startjahr** endet.
 
@@ -103,7 +106,7 @@ Das `<=` ist die entscheidende Stelle. Mit `<` gälte jede nahtlose Übergabe (1
 1999—2006) als Überlappung, und die sequenziellen Stationen würden über die ganze Achse
 zwischen zwei Spuren zickzacken — an den echten Daten nachgerechnet. So bleibt der
 Werdegang eine durchgehende Linie in Spur 0, und nur die eine echte Parallel-Station
-(team neusta seit 2018 neben trusted blogs seit 2016) rückt nach unten. Die Komponente
+(team neusta neben trusted blogs, beide seit 2015) rückt nach unten. Die Komponente
 rechnet ihre Höhe aus der tatsächlichen Spurenzahl, damit eine dritte Parallel-Station in
 Zukunft nicht aus dem Rahmen fällt.
 

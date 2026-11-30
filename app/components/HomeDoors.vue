@@ -76,7 +76,7 @@ const topics = [
             <span class="door__row-main door__row-main--note">{{ topic.note }}</span>
           </li>
           <!-- Vierte Zeile, damit beide Türen gleich hoch bleiben (links stehen
-               drei Stationen plus die "und 5 weitere"-Zeile). -->
+               drei Stationen plus die "und N weitere"-Zeile). -->
           <li class="door__row door__row--more">
             <span class="door__row-key">…</span>
             <span class="door__row-main">und alles dazwischen, seit 2006</span>

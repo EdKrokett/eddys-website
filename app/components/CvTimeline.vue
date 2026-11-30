@@ -7,7 +7,7 @@ import type { CvStation } from '#shared/types/cv'
  * Punkt — der einzige bewegte Akzent auf der Seite.
  *
  * Seit 30.08.2026 sind die Beschreibungen AUFKLAPPBAR (Eddys "lange Tapete"): Alle
- * acht Stationen bleiben als kompakte Zeilen sichtbar, das Skelett der 35 Jahre steht
+ * Stationen bleiben als kompakte Zeilen sichtbar, das Skelett der 35 Jahre steht
  * damit auf einem Bildschirm statt auf dreien. Die laufenden Stationen sind offen
  * vorbelegt, gesteuert über `openKeys` von der Seite — dieselbe Quelle, aus der auch
  * die Jahresachse ihre Hervorhebung zieht.

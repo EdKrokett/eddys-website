@@ -21,7 +21,7 @@ export interface CvStation {
    * Jahr des Endes; `undefined` heißt "läuft noch".
    *
    * Steht ausdrücklich im Datenmodell, statt aus der Folgestation abgeleitet zu werden:
-   * Die Stationen ÜBERLAPPEN (trusted blogs seit 2016 und team neusta seit 2018 laufen
+   * Die Stationen ÜBERLAPPEN (trusted blogs und team neusta laufen seit 2015
    * parallel), eine Ableitung wäre also schlicht falsch. Einzige Quelle für die
    * Balkenlänge auf der Jahresachse und für die Dauerangabe in der Timeline.
    */
